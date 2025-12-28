@@ -1,0 +1,30 @@
+{% extends "website/layout.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5 ">
+
+    <!-- Hero Section -->
+    <div class="row justify-content-center ">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center p-5 bg-warning">
+
+                    <h1 class="display-5 fw-bold">Welcome to Online Quiz System</h1>
+                    <p class="lead mt-3">
+                        Test your knowledge by taking fun and interactive quizzes!
+                    </p>
+
+                    <a href="/quizzes/" class="btn btn-primary btn-lg mt-4 px-5">
+                        Start Quiz
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "website/layout.html" %}
+{% block title %}Quiz Result{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card text-center shadow-lg p-4" style="border-radius: 15px;">
+
+                <h2 class="fw-bold">{{ quiz.title }} - Result</h2>
+
+                <hr>
+
+                <h3 class="mt-3">
+                    Your Score: 
+                    <span class="badge bg-success fs-4 px-3 py-2">
+                        {{ score }} / {{ total }}
+                    </span>
+                </h3>
+
+             
+                {% if score == total %}
+                    <p class="text-success fw-bold mt-3">Excellent! Perfect Score! 🎉</p>
+                {% elif score >= total|divisibleby:2 %}
+                    <p class="text-primary fw-bold mt-3">Great Job! Keep Improving! 💪</p>
+                {% else %}
+                    <p class="text-danger fw-bold mt-3">Don’t worry, try again! 😄</p>
+                {% endif %}
+
+                <a href="/" class="btn btn-primary mt-4 px-4 py-2">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

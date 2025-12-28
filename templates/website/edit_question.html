@@ -1,0 +1,51 @@
+{% extends "website/layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Question</h2>
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Select Quiz</label>
+            <select class="form-control" name="quiz">
+                {% for q in quizzes %}
+                <option value="{{ q.id }}" {% if q.id == question.quiz.id %}selected{% endif %}>
+                    {{ q.title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Question Text</label>
+            <input type="text" class="form-control" name="question_text" value="{{ question.question_text }}" required>
+        </div>
+
+        <h5>Options</h5>
+        {% for opt in options %}
+        <div class="mb-3">
+            <input type="text" class="form-control"
+                   name="option{{ forloop.counter }}"
+                   value="{{ opt.option_text }}">
+        </div>
+        {% endfor %}
+
+        <div class="mb-3">
+            <label class="form-label">Correct Option</label>
+            <select class="form-control" name="correct_option" required>
+                {% for opt in options %}
+                <option value="{{ forloop.counter }}" {% if opt.is_correct %}selected{% endif %}>
+                    Option {{ forloop.counter }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Question</button>
+        <a href="{% url 'quiz_detail' question.quiz.id %}" class="btn btn-secondary">Back</a>
+
+    </form>
+</div>
+{% endblock %}
