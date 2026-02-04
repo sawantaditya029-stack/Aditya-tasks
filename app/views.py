@@ -22,7 +22,7 @@ def contact(request):
 def register_user(request):
     if request.method == "POST":
         username = request.POST.get("username")
-        email = request.POST.get("email")   # ✅ GET EMAIL
+        email = request.POST.get("email")   
         password = request.POST.get("password")
 
         if User.objects.filter(username=username).exists():
@@ -33,7 +33,7 @@ def register_user(request):
             messages.error(request, "Email already registered.")
             return redirect("register")
 
-        # create user
+        
         user = User.objects.create_user(
             username=username,
             email=email,
@@ -41,7 +41,7 @@ def register_user(request):
         )
         user.save()
 
-        # ✅ SEND EMAIL
+    
         send_mail(
             subject="User Registration on Django App",
             message=f"Hello {username},\n\nYour account has been created successfully.",
