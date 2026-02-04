@@ -11,7 +11,6 @@ import os
 # --------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # --------------------------------------------------
 # SECURITY
 # --------------------------------------------------
@@ -20,7 +19,7 @@ SECRET_KEY = os.environ.get(
     "unsafe-secret-key-for-development-only"
 )
 
-DEBUG = os.environ.get("DEBUG", "False") == "True"
+DEBUG = os.environ.get("DEBUG") == "True"
 
 ALLOWED_HOSTS = [
     "127.0.0.1",
@@ -31,7 +30,6 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     "https://*.onrender.com",
 ]
-
 
 # --------------------------------------------------
 # APPLICATIONS
@@ -47,7 +45,6 @@ INSTALLED_APPS = [
     "app",
 ]
 
-
 # --------------------------------------------------
 # MIDDLEWARE
 # --------------------------------------------------
@@ -62,14 +59,12 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-
 # --------------------------------------------------
 # URLS & WSGI
 # --------------------------------------------------
 ROOT_URLCONF = "WebProject.urls"
 
 WSGI_APPLICATION = "WebProject.wsgi.application"
-
 
 # --------------------------------------------------
 # TEMPLATES
@@ -90,9 +85,8 @@ TEMPLATES = [
     },
 ]
 
-
 # --------------------------------------------------
-# DATABASE
+# DATABASE (SQLite – OK for testing)
 # --------------------------------------------------
 DATABASES = {
     "default": {
@@ -101,57 +95,41 @@ DATABASES = {
     }
 }
 
-
 # --------------------------------------------------
 # PASSWORD VALIDATION
 # --------------------------------------------------
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
-
 
 # --------------------------------------------------
 # INTERNATIONALIZATION
 # --------------------------------------------------
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "UTC"
-
 USE_I18N = True
 USE_TZ = True
-
 
 # --------------------------------------------------
 # STATIC FILES
 # --------------------------------------------------
 STATIC_URL = "/static/"
-
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-STATICFILES_DIRS = [
-    BASE_DIR / "app/static",
-]
+STATICFILES_DIRS = []
+if (BASE_DIR / "app/static").exists():
+    STATICFILES_DIRS.append(BASE_DIR / "app/static")
 
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
-
 
 # --------------------------------------------------
 # MEDIA FILES
 # --------------------------------------------------
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
-
 
 # --------------------------------------------------
 # EMAIL CONFIGURATION
@@ -163,7 +141,6 @@ EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD")
-
 
 # --------------------------------------------------
 # DEFAULT PRIMARY KEY FIELD
